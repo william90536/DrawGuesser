@@ -3,3 +3,5 @@ numpy
 matplotlib
 keras
 tensorflow
+flask
+pillow

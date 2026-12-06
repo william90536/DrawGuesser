@@ -1,3 +1,7 @@
 .venv/
+__pycache__/
+*.py[cod]
 data/
-results/
+results/*
+!results/model_50.keras
+!results/class_names.json

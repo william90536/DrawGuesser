@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111322">
+  <title>Doodle Sprint｜AI 畫圖猜猜看</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/game.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <main>
+      <section class="intro-row">
+        <div>
+          <p class="eyebrow">畫快一點，AI 正在看</p>
+          <h1>你畫，<span>AI 猜。</span></h1>
+          <p class="intro-copy">每過一關，時間就更少。你能連續讓 AI 猜中幾題？</p>
+        </div>
+        <div class="round-chip"><span class="chip-icon">↗</span> 每關限時縮短 2 秒</div>
+      </section>
+
+      <section class="game-layout" aria-label="遊戲區">
+        <div class="play-column">
+          <div class="game-card">
+            <div class="canvas-column">
+              <div class="prompt-row">
+                <div>
+                  <p class="prompt-caption">本回合請畫</p>
+                  <h2 id="prompt-word">準備好了嗎？</h2>
+                </div>
+                <span class="prompt-spark" aria-hidden="true">✦</span>
+              </div>
+
+              <div class="canvas-frame">
+                <canvas id="draw-canvas" width="560" height="560" aria-label="手繪畫布"></canvas>
+                <div class="canvas-hint" id="canvas-hint">
+                  <span class="hint-icon" aria-hidden="true">✎</span>
+                  <span>按下開始挑戰，題目就會出現</span>
+                </div>
+                <div class="canvas-corner corner-tl"></div>
+                <div class="canvas-corner corner-tr"></div>
+                <div class="canvas-corner corner-bl"></div>
+                <div class="canvas-corner corner-br"></div>
+              </div>
+
+              <div class="canvas-toolbar">
+                <span class="draw-hint"><span class="keyboard-key">滑鼠</span> 或手指都能畫</span>
+                <button class="text-button" id="clear-button" type="button" disabled>
+                  <span aria-hidden="true">↺</span> 清除重畫
+                </button>
+              </div>
+            </div>
+
+            <div class="controls-column">
+              <div class="game-card-head">
+                <div class="round-label"><span class="round-dot"></span><span id="round-label">準備開始</span></div>
+                <div class="timer-box" id="timer-box" aria-live="polite">
+                  <span class="timer-icon" aria-hidden="true">◷</span>
+                  <span id="timer-value">60</span><small>秒</small>
+                </div>
+              </div>
+
+              <div class="timer-track" aria-hidden="true"><div id="timer-bar"></div></div>
+
+              <div class="action-row">
+                <button class="button button-secondary" id="start-button" type="button">
+                  <span aria-hidden="true">▶</span> 開始挑戰
+                </button>
+                <div class="auto-guess-display" id="auto-guess-display">
+                  <span class="auto-guess-icon" aria-hidden="true">✦</span>
+                  <span><strong>AI 自動猜</strong><small id="auto-guess-detail">停筆約 0.5 秒後辨識</small></span>
+                </div>
+              </div>
+              <p class="status-line" id="status-line" aria-live="polite">準備開始時，按「開始挑戰」。</p>
+
+              <div class="guess-card" id="guess-card" aria-live="polite">
+                <div class="guess-card-title">
+                  <span class="ai-orb" aria-hidden="true">✦</span>
+                  <div><strong>AI 的猜測</strong><small id="guess-subtitle">停筆後，AI 會自動更新猜測</small></div>
+                </div>
+                <div class="prediction-row">
+                  <figure class="processed-preview">
+                    <div class="preview-frame">
+                      <span id="processed-placeholder">尚無圖</span>
+                      <img id="processed-image" alt="AI 模型收到的 28 乘 28 灰階圖片" hidden>
+                    </div>
+                    <figcaption>模型輸入 28×28</figcaption>
+                  </figure>
+                  <div class="guess-list" id="guess-list">
+                    <span class="empty-guess">等待作答…</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-column">
+          <div class="score-card">
+            <p class="side-eyebrow">本局紀錄</p>
+            <div class="score-number" id="score-value">0</div>
+            <div class="score-caption">連續過關</div>
+            <div class="score-divider"></div>
+            <div class="mini-stat"><span>目前回合</span><strong id="side-round">—</strong></div>
+            <div class="mini-stat"><span>本回合時限</span><strong id="side-time">20 秒</strong></div>
+          </div>
+
+          <div class="rules-card">
+            <p class="side-eyebrow">挑戰規則</p>
+            <ol class="rules-list">
+              <li><span>01</span><p>每回合會隨機出一個圖案題目。</p></li>
+              <li><span>02</span><p>每次停筆約 0.5 秒，AI 自動更新猜測。</p></li>
+              <li><span>03</span><p>AI 猜中就過關；猜錯可繼續補畫，時間到才結束。</p></li>
+              <li><span>04</span><p>每過一關少 2 秒，最短 6 秒。</p></li>
+            </ol>
+          </div>
+
+          <div class="model-note"><span aria-hidden="true">✦</span><p>由 Quick, Draw! 手繪資料訓練的 CNN 模型即時辨識。</p></div>
+          <div class="footer-note">10 個圖案類別 <span>•</span> 每局隨機出題</div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="page-footer"><span>AI DRAWING CHALLENGE</span><span>畫出你的答案，挑戰連勝紀錄</span></footer>
+  </div>
+</body>
+</html>
