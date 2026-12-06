@@ -6,7 +6,7 @@
 
 ## 建立 Python 環境
 
-建議使用 **64 位元 Python 3.13.x**。在 VS Code 開啟專案資料夾後：
+建議使用 **Python 3.13.x**。在 VS Code 開啟專案資料夾後：
 
 1. 開啟 `game/app.py`。
 2. 點 VS Code 右下角顯示的 Python 版本，選擇 **建立虛擬環境**。
